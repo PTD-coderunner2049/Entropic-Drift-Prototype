@@ -38,7 +38,7 @@ if (Get-Process SpaceEngineers2 -ErrorAction SilentlyContinue) {
 }
 
 if (-not $NoBuild) {
-    dotnet build $repo -c Debug "-p:Game2Dir=$gameDir" --nologo -v q
+    dotnet build (Join-Path $repo "$name.csproj") -c Debug "-p:Game2Dir=$gameDir" --nologo -v q
     if ($LASTEXITCODE -ne 0) { throw "Build failed." }
 }
 

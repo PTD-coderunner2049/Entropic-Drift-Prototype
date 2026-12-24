@@ -9,7 +9,7 @@ A Space Engineers 2 prototype plugin following Keen Software House's PrototypeEn
 - `Game2Dir.local.props` stores this machine's game path and is ignored by source control. `tools\find-game.ps1` can discover the retail Steam install if needed.
 - Close any running game before deployment. Run `run-game.ps1 -NoLaunch` to build and deploy only, or `run-game.ps1` to build, deploy, and launch through Steam.
 - The deployed DLL and Harmony dependency go under `bin\Deploy`. Steam Launch Options can use `-plugins:"C:\full\path\to\SE2EntropicDriftPrototype.dll"` with the deployed DLL path.
-- Plugin logs are under `%APPDATA%\SpaceEngineers2\EntropicDriftPrototype\`.
+- Plugin logs are under `%APPDATA%\SpaceEngineers2\EntropicDriftPrototype\`. To confirm it is active, open the newest log for the game process and find `PROTOTYPE ACTIVE: game-thread tick is running.`; `Plugin loaded; waiting for the game engine.` alone does not confirm the game tick started.
 
 Back up worlds before testing new behavior. To disable the plugin, start the game without its `-plugins:` argument.
 

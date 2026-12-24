@@ -7,7 +7,7 @@ $ErrorActionPreference = "Stop"
 $repo = $PSScriptRoot
 $name = "SE2EntropicDriftPrototype"
 
-dotnet build $repo -c Release --nologo -v q
+ dotnet build (Join-Path $repo "$name.csproj") -c Release --nologo -v q
 if ($LASTEXITCODE -ne 0) { throw "Release build failed" }
 
 $dist = Join-Path $repo "dist"

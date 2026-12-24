@@ -10,13 +10,14 @@ public sealed class EntropicDriftPrototypePlugin : IPlugin, IDisposable
 {
     private readonly Timer _timer;
     private bool _installed;
+    private bool _reportedActive;
     private int _tickQueued;
     private volatile bool _disposed;
 
     public EntropicDriftPrototypePlugin(PluginHost host)
     {
         Log.Init("EntropicDriftPrototype");
-        Log.Write("Plugin loaded.");
+        Log.Write("Plugin loaded; waiting for the game engine.");
         _timer = new Timer(_ => Pump(), null, TimeSpan.FromSeconds(2), TimeSpan.FromSeconds(1));
     }
 
@@ -43,6 +44,11 @@ public sealed class EntropicDriftPrototypePlugin : IPlugin, IDisposable
                         try { Sessions.Refresh(); }
                         catch (Exception ex) { Log.Write($"Session refresh failed: {ex.Message}"); }
                         global::SE2EntropicDriftPrototype.Game.Hooks.Tick();
+                        if (!_reportedActive)
+                        {
+                            _reportedActive = true;
+                            Log.Write("PROTOTYPE ACTIVE: game-thread tick is running.");
+                        }
                     });
                 }
             }
